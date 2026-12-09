@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -50,5 +51,21 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/');
+    }
+
+    public function test_remember_me_keeps_admins_signed_in_after_the_session_ends()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->post('/login', ['email' => $user->email, 'password' => 'password', 'remember' => true]);
+
+        $response->assertCookie(Auth::guard()->getRecallerName());
+    }
+
+    public function test_dashboard_session_check_reports_whether_the_admin_is_still_signed_in()
+    {
+        $this->getJson('/dashboard/session')->assertUnauthorized();
+
+        $this->actingAs(User::factory()->create())->getJson('/dashboard/session')->assertNoContent();
     }
 }

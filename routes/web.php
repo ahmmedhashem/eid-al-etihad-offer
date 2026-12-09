@@ -21,6 +21,8 @@ Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:le
 // Admin dashboard
 Route::middleware(['auth'])->prefix('dashboard')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    // Pinged by an open dashboard tab when it comes back into view: keeps the sign-in fresh, or reveals that it ended.
+    Route::get('session', fn () => response()->noContent())->name('admin.session');
 
     Route::get('leads', [AdminLeadController::class, 'index'])->name('admin.leads.index');
     Route::get('leads/export', [AdminLeadController::class, 'export'])->name('admin.leads.export');
