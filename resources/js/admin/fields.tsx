@@ -78,8 +78,44 @@ function xsrfToken() {
     return m ? decodeURIComponent(m[1]) : '';
 }
 
-async function uploadImage(file: File): Promise<string> {
-    if (file.size > 15 * 1024 * 1024) throw new Error('This file is over 15 MB. Please export a smaller version (see the recommended size).');
+const MAX_EDGE = 2560; // the server never keeps anything wider than this anyway
+const SHRINK_ABOVE_BYTES = 3 * 1024 * 1024;
+
+/**
+ * Big camera photos and high-resolution exports (often 10–40 MB) are scaled down to 2560 px in the browser
+ * before uploading, so they never hit the 15 MB limit or the web server's upload limit. Small files are sent as-is.
+ */
+async function shrinkForUpload(file: File): Promise<File> {
+    if (typeof createImageBitmap !== 'function') return file;
+    let bitmap: ImageBitmap;
+    try {
+        bitmap = await createImageBitmap(file);
+    } catch {
+        return file; // the server will report an unreadable file
+    }
+    const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
+    if (scale === 1 && file.size <= SHRINK_ABOVE_BYTES) {
+        bitmap.close();
+        return file;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    // WebP keeps transparency (logos); browsers that can't encode WebP return PNG, so fall back to JPEG for photos.
+    const toBlob = (type: string, quality: number) => new Promise<Blob | null>((r) => canvas.toBlob(r, type, quality));
+    let blob = await toBlob('image/webp', 0.9);
+    if (!blob || blob.type !== 'image/webp') blob = file.type === 'image/png' ? await toBlob('image/png', 1) : await toBlob('image/jpeg', 0.9);
+    if (!blob || blob.size >= file.size) return file;
+    const ext = blob.type.split('/')[1].replace('jpeg', 'jpg');
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: blob.type });
+}
+
+async function uploadImage(original: File): Promise<string> {
+    const file = await shrinkForUpload(original);
+    if (file.size > 15 * 1024 * 1024)
+        throw new Error('This file is over 15 MB even after resizing. Please export a smaller version (see the recommended size).');
     const body = new FormData();
     body.append('file', file);
     const res = await fetch('/dashboard/uploads', {
@@ -89,7 +125,16 @@ async function uploadImage(file: File): Promise<string> {
         headers: { Accept: 'application/json', 'X-XSRF-TOKEN': xsrfToken() },
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(json?.errors?.file?.[0] ?? json?.message ?? 'Upload failed');
+    if (!res.ok) {
+        const reason =
+            json?.errors?.file?.[0] ??
+            (res.status === 413
+                ? 'The server refused this file because it is too large. Please export a smaller version.'
+                : res.status === 419
+                  ? 'Your session expired. Reload the page, sign in again, and upload once more (unsaved edits will be lost, so copy them first).'
+                  : json?.message);
+        throw new Error(`${reason ?? 'Upload failed'} (error ${res.status})`);
+    }
     return json.url as string;
 }
 
