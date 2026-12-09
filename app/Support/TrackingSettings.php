@@ -23,11 +23,14 @@ class TrackingSettings
     /** @return array<string, string> */
     public static function get(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, function () {
+        $cached = Cache::rememberForever(self::CACHE_KEY, function () {
             $stored = Setting::where('key', self::KEY)->value('value');
 
             return self::complete(is_array($stored) ? $stored : self::fromLegacyContent());
         });
+
+        // A value cached by an older release may lack fields added since: fill them in rather than crash.
+        return self::complete(is_array($cached) ? $cached : []);
     }
 
     public static function save(array $values): array

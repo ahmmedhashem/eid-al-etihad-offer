@@ -439,4 +439,14 @@ class LandingPageTest extends TestCase
         TrackingSettings::save(['google_maps_api_key' => 'AIza'.str_repeat('x', 35)]);
         $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mapsKey', 'AIza'.str_repeat('x', 35)));
     }
+
+    public function test_settings_cached_by_an_older_release_do_not_break_the_page(): void
+    {
+        // Cached before the Maps key field existed (what a deploy leaves behind).
+        Cache::forever('tracking_settings', ['gtm_id' => 'GTM-ABC1234', 'meta_pixel_id' => '', 'tiktok_pixel_id' => '', 'snap_pixel_id' => '', 'lead_alert_email' => '']);
+
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->where('mapsKey', ''));
+        $this->get('/en')->assertOk();
+        $this->assertSame('GTM-ABC1234', TrackingSettings::get()['gtm_id']);
+    }
 }
