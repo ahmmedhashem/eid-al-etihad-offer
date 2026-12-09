@@ -1,10 +1,8 @@
 import { cn } from '@/lib/utils';
-import { usePage } from '@inertiajs/react';
 import { Building2, Check, MapPin, Minus, Phone, Plus, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLandingI18n, type UiText } from './i18n';
 import { LeadForm } from './lead-form';
-import { LocationMap, type MapMarker } from './location-map';
 import type { LandingContent, SectionKey } from './types';
 import {
     AmenityGlyph,
@@ -525,82 +523,77 @@ export function Amenities({ content }: P) {
 
 export function Location({ content }: P) {
     const l = content.location;
-    const { locale } = useLandingI18n();
-    const { mapsKey } = usePage<{ mapsKey?: string }>().props;
-    const [active, setActive] = useState<number | null>(null);
     const points = l.points.filter((p) => p.title.trim() || p.body.trim());
-    const markers: MapMarker[] = points.flatMap((p, i) =>
-        typeof p.lat === 'number' && typeof p.lng === 'number' ? [{ index: i, lat: p.lat, lng: p.lng, label: `${i + 1}. ${p.title}` }] : [],
-    );
-    const select = (i: number) => setActive((cur) => (cur === i ? null : i));
+    const size = l.image_size;
 
     return (
         <Section id="location" className="bg-cream">
             <div className="flex flex-col gap-10">
                 <SectionHeading eyebrow={l.eyebrow} title={l.title} subtitle={l.body} />
-                <div className="grid gap-6 lg:grid-cols-[400px_1fr] lg:gap-8">
-                    <LocationMap
-                        apiKey={mapsKey ?? ''}
-                        language={locale}
-                        markers={markers}
-                        active={active}
-                        onSelect={select}
-                        fallbackEmbedUrl={l.map_embed_url}
-                        title={l.title}
-                        className="aspect-[4/3] w-full overflow-hidden rounded-[20px] lg:order-last lg:aspect-auto lg:min-h-[560px]"
-                    />
+                <div className="grid items-start gap-6 lg:grid-cols-[400px_1fr] lg:gap-8">
+                    {/* Map screenshot uploaded in the dashboard, shown whole (never cropped) so every marker stays visible */}
+                    {l.image ? (
+                        <a
+                            href={l.image}
+                            target="_blank"
+                            rel="noopener"
+                            className="block overflow-hidden rounded-[20px] lg:order-last"
+                            title={l.title}
+                        >
+                            <img
+                                src={l.image}
+                                srcSet={srcSetFor(l.image)}
+                                sizes="(min-width: 1024px) 780px, 100vw"
+                                width={size?.[0]}
+                                height={size?.[1]}
+                                alt={l.title}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-auto w-full"
+                            />
+                        </a>
+                    ) : (
+                        <div className="bg-stone flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-[20px] text-center lg:order-last">
+                            <MapPin className="text-gold size-11" aria-hidden />
+                            <p className="text-ink text-[17px] font-bold">{l.title}</p>
+                        </div>
+                    )}
                     <ol className="flex flex-col gap-4">
                         {points.map((p, i) => {
-                            const hasPin = markers.some((m) => m.index === i);
-                            const directions = hasPin
-                                ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
-                                : p.map_link.startsWith('https://')
-                                  ? p.map_link
-                                  : '';
+                            const directions =
+                                typeof p.lat === 'number' && typeof p.lng === 'number'
+                                    ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
+                                    : p.map_link.startsWith('https://')
+                                      ? p.map_link
+                                      : '';
                             return (
-                                <li
-                                    key={i}
-                                    className={cn(
-                                        'rounded-[18px] border bg-white transition-shadow',
-                                        active === i ? 'border-gold shadow-[0_14px_32px_rgba(31,35,40,0.12)]' : 'border-line',
-                                    )}
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => select(i)}
-                                        aria-pressed={active === i}
-                                        className="flex w-full items-start gap-4 p-5 text-start sm:p-6"
+                                <li key={i} className="border-line flex items-start gap-4 rounded-[18px] border bg-white p-5 sm:p-6">
+                                    <span
+                                        className="bg-brand flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white"
+                                        aria-hidden
                                     >
-                                        <span
-                                            className={cn(
-                                                'flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white',
-                                                active === i ? 'bg-ink' : 'bg-brand',
-                                            )}
-                                            aria-hidden
-                                        >
-                                            {i + 1}
-                                        </span>
-                                        <span className="flex flex-col gap-1.5">
-                                            {p.type && (
-                                                <span className="bg-sand text-gold-dark self-start rounded-full px-3 py-0.5 text-[13px] font-bold">
-                                                    {p.type}
-                                                </span>
-                                            )}
-                                            <span className="text-ink text-lg leading-snug font-bold">{p.title}</span>
-                                            <span className="text-soft text-[15px] leading-relaxed">{p.body}</span>
-                                        </span>
-                                    </button>
-                                    {directions && (
-                                        <a
-                                            href={directions}
-                                            target="_blank"
-                                            rel="noopener"
-                                            className="text-gold-dark hover:text-ink ms-[76px] -mt-1 mb-5 inline-flex items-center gap-1.5 text-sm font-bold sm:ms-20"
-                                        >
-                                            <MapPin className="size-4" aria-hidden />
-                                            {l.cta_label}
-                                        </a>
-                                    )}
+                                        {i + 1}
+                                    </span>
+                                    <div className="flex flex-col gap-1.5">
+                                        {p.type && (
+                                            <span className="bg-sand text-gold-dark self-start rounded-full px-3 py-0.5 text-[13px] font-bold">
+                                                {p.type}
+                                            </span>
+                                        )}
+                                        <h3 className="text-ink text-lg leading-snug font-bold">{p.title}</h3>
+                                        <p className="text-soft text-[15px] leading-relaxed">{p.body}</p>
+                                        {directions && (
+                                            <a
+                                                href={directions}
+                                                target="_blank"
+                                                rel="noopener"
+                                                className="text-gold-dark hover:text-ink mt-1 inline-flex items-center gap-1.5 self-start text-sm font-bold"
+                                            >
+                                                <MapPin className="size-4" aria-hidden />
+                                                {l.cta_label}
+                                            </a>
+                                        )}
+                                    </div>
                                 </li>
                             );
                         })}

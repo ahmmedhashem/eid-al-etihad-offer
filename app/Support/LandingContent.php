@@ -34,7 +34,7 @@ class LandingContent
         'campaign.offer_ends_at', 'campaign.show_countdown',
         'seo.og_image',
         'project.image', 'plots.image', 'gallery.images',
-        'location.map_embed_url', 'location.points.*.map_link', 'location.points.*.lat', 'location.points.*.lng',
+        'location.image', 'location.points.*.map_link', 'location.points.*.lat', 'location.points.*.lng',
         'experience.projects.*.image', 'amenities.items.*.icon', 'payment.plans.*.highlight',
         'sections',
     ];
@@ -374,7 +374,7 @@ class LandingContent
                     ['type' => 'سكني', 'title' => '[اسم الموقع السكني]', 'body' => '[وصف قصير: المساحات، الاستخدام والمميزات]', 'map_link' => '', 'lat' => null, 'lng' => null],
                     ['type' => 'تجاري', 'title' => '[اسم الموقع التجاري]', 'body' => '[وصف قصير: المساحات، الاستخدام والمميزات]', 'map_link' => '', 'lat' => null, 'lng' => null],
                 ],
-                'map_embed_url' => '',
+                'image' => null,
                 'cta_label' => 'الاتجاهات في خرائط Google',
             ],
             'experience' => [

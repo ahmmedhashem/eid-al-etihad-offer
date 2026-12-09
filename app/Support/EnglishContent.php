@@ -129,7 +129,7 @@ class EnglishContent
                     ['type' => 'Residential', 'title' => '[Residential site name]', 'body' => '[Short description: sizes, use and highlights]', 'map_link' => '', 'lat' => null, 'lng' => null],
                     ['type' => 'Commercial', 'title' => '[Commercial site name]', 'body' => '[Short description: sizes, use and highlights]', 'map_link' => '', 'lat' => null, 'lng' => null],
                 ],
-                'map_embed_url' => '',
+                'image' => null,
                 'cta_label' => 'Directions in Google Maps',
             ],
             'experience' => [

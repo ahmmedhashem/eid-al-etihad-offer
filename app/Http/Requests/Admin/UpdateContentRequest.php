@@ -28,7 +28,7 @@ class UpdateContentRequest extends FormRequest
             'content' => ['required', 'array'],
             'content.*' => ['array'],
 
-            'content.location.map_embed_url' => ['nullable', 'url', 'starts_with:https://www.google.com/maps/embed'],
+            'content.location.image' => $image,
             'content.location.points' => ['array', 'max:'.LandingContent::MAX_MAP_POINTS],
             'content.location.points.*.map_link' => ['nullable', 'string', 'max:2000'],
             'content.brand.email' => ['nullable', 'email'],
@@ -93,7 +93,6 @@ class UpdateContentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'content.location.map_embed_url.starts_with' => 'Use the Google Maps "Embed a map" URL (https://www.google.com/maps/embed?...).',
         ];
     }
 }

@@ -211,6 +211,7 @@ class LandingPageTest extends TestCase
         // lowercase + spaces
         $save(['gtm_id' => '  gtm-abc1234 '])->assertSessionHasNoErrors();
         $this->assertSame('GTM-ABC1234', TrackingSettings::get()['gtm_id']);
+        $this->assertSame('', TrackingSettings::get()['lead_alert_email']);
 
         // Google's full installation snippet, Meta's full pixel snippet
         $gtmSnippet = "<!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];})(window,document,'script','dataLayer','GTM-XYZ9876');</script>";
@@ -314,11 +315,11 @@ class LandingPageTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
         $content = LandingContent::get();
-        $content['location']['map_embed_url'] = 'javascript:alert(1)';
+        $content['location']['image'] = 'javascript:alert(1)';
         $content['hero']['image'] = 'https://evil.example/x.png';
 
         $this->put('/dashboard/content', ['locale' => 'ar', 'version' => LandingContent::version(), 'content' => $content])
-            ->assertSessionHasErrors(['content.location.map_embed_url', 'content.hero.image']);
+            ->assertSessionHasErrors(['content.location.image', 'content.hero.image']);
     }
 
     public function test_upload_converts_to_webp_with_responsive_copies_and_rejects_svg(): void
@@ -432,21 +433,15 @@ class LandingPageTest extends TestCase
         $this->assertNull(LandingContent::get('ar')['location']['points'][1]['lat']);
     }
 
-    public function test_landing_page_receives_the_maps_key_only_when_set(): void
-    {
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mapsKey', ''));
-
-        TrackingSettings::save(['google_maps_api_key' => 'AIza'.str_repeat('x', 35)]);
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mapsKey', 'AIza'.str_repeat('x', 35)));
-    }
 
     public function test_settings_cached_by_an_older_release_do_not_break_the_page(): void
     {
-        // Cached before the Maps key field existed (what a deploy leaves behind).
-        Cache::forever('tracking_settings', ['gtm_id' => 'GTM-ABC1234', 'meta_pixel_id' => '', 'tiktok_pixel_id' => '', 'snap_pixel_id' => '', 'lead_alert_email' => '']);
+        // Cached by an older release with fewer fields (what a deploy leaves behind).
+        Cache::forever('tracking_settings', ['gtm_id' => 'GTM-ABC1234']);
 
-        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->where('mapsKey', ''));
+        $this->get('/')->assertOk();
         $this->get('/en')->assertOk();
         $this->assertSame('GTM-ABC1234', TrackingSettings::get()['gtm_id']);
+        $this->assertSame('', TrackingSettings::get()['lead_alert_email']);
     }
 }

@@ -70,7 +70,8 @@ export interface LandingContent {
         title: string;
         body: string;
         points: MapPoint[];
-        map_embed_url: string;
+        image: string | null;
+        image_size?: [number, number] | null;
         cta_label: string;
     };
     experience: {

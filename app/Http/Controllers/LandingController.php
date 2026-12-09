@@ -25,14 +25,13 @@ class LandingController extends Controller
         // Real pixel sizes of the hero photos, so the page reserves their space before they load (no layout jump).
         $content['hero']['image_size'] = $this->imageSize($content['hero']['image']);
         $content['hero']['image_mobile_size'] = $this->imageSize($content['hero']['image_mobile']);
+        $content['location']['image_size'] = $this->imageSize($content['location']['image']);
         $alternates = ['ar' => url('/'), 'en' => url('/en')];
 
         return Inertia::render('landing', [
             'content' => $content,
             'locale' => $locale,
             'alternates' => $alternates,
-            // Browser key for the location map (restrict it to this domain in Google Cloud). Empty = embed fallback.
-            'mapsKey' => TrackingSettings::get()['google_maps_api_key'],
         ])
             // SEO + ad-pixel tags are rendered server-side in app.blade.php so crawlers and link previews see them.
             ->withViewData([
