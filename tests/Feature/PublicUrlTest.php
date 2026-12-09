@@ -94,7 +94,7 @@ class PublicUrlTest extends TestCase
 
         config(['landing.redirect_old' => true]);
         $this->get('/en?utm_source=fb&utm_campaign=x')->assertStatus(301)->assertRedirect(self::PUBLIC.'/en?utm_source=fb&utm_campaign=x');
-        $this->get('/')->assertStatus(301)->assertRedirect(self::PUBLIC);
+        $this->get('/')->assertStatus(301)->assertRedirect(self::PUBLIC)->assertHeader('Cache-Control', 'no-store, private');
 
         // The proxy itself, the lead form and the dashboard are never redirected.
         $this->viaProxy()->get('/')->assertOk();

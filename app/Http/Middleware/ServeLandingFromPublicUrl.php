@@ -58,7 +58,11 @@ class ServeLandingFromPublicUrl
         if (config('landing.redirect_old') && $request->isMethod('GET') && in_array($request->path(), ['/', 'en'], true)) {
             $target = $request->path() === 'en' ? $public.'/en' : $public;
 
-            return redirect()->away($target.self::rawQuery($request), 301);
+            // no-store: the server's nginx cache (cPanel ea-nginx) must never keep this redirect. It keys its
+            // cache on this app's host + path, which the proxy also uses for the new address, so a cached
+            // copy would be served back to the new address and loop forever.
+            return redirect()->away($target.self::rawQuery($request), 301)
+                ->header('Cache-Control', 'no-store, private');
         }
 
         return $next($request);
