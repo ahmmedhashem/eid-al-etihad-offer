@@ -10,22 +10,21 @@
     --font-sans:
         'Inter', 'Noto Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Landing page — Eid Al Etihad 55 brand */
+    /* Landing page: Al Rasikhoon brand (gold + charcoal, as on alrasikhoon.ae). Campaign-neutral. */
     --font-ar: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-    --font-en: 'Oswald', 'Noto Sans Arabic', sans-serif;
-    --color-ink: #192129; /* flag black */
-    --color-flag-red: #a93a3d;
-    --color-flag-red-dark: #8f2f32;
-    --color-flag-green: #4e8a4e;
-    --color-terra: #a9563f;
-    --color-terra-dark: #8e4632;
-    --color-slate: #3f6a80;
-    --color-teal: #3e8b87;
-    --color-ochre: #e4ca7c;
-    --color-sand: #f8ecd0;
-    --color-cream: #f4f0df;
-    --color-stone: #eae5d6;
-    --color-line: #ddd6c3;
+    --font-en: 'Noto Sans', 'Noto Sans Arabic', sans-serif;
+    --color-ink: #1f2328;
+    --color-brand: #7d6229; /* primary buttons */
+    --color-brand-dark: #5f4a1f;
+    --color-success: #3f7d4a;
+    --color-gold: #806428; /* accent text, icons, borders (AA on white and cream) */
+    --color-gold-dark: #644d1e;
+    --color-charcoal: #2f3338; /* dark sections */
+    --color-gold-light: #cfba82; /* highlights on dark backgrounds */
+    --color-sand: #f3ead6;
+    --color-cream: #f7f5ef;
+    --color-stone: #ece8de;
+    --color-line: #e0dacb;
     --color-soft: #5a5f66;
 
     --radius-lg: var(--radius);
@@ -183,21 +182,8 @@
     -webkit-font-smoothing: antialiased;
 }
 
-/* "Home-plan" container from the Eid Al Etihad brand (top view of a traditional Emirati house).
-   Notches sit on the left (the end side in RTL), so right-aligned content is never clipped. */
-.brand-frame {
-    clip-path: polygon(
-        0 44px, 130px 44px, 130px 0,
-        calc(100% - 190px) 0, calc(100% - 190px) 20px, 100% 20px,
-        100% 100%, 100px 100%, 100px calc(100% - 64px), 0 calc(100% - 64px)
-    );
-}
-.brand-frame-sm {
-    clip-path: polygon(0 24px, 72px 24px, 72px 0, 100% 0, 100% 100%, 56px 100%, 56px calc(100% - 36px), 0 calc(100% - 36px));
-}
-
 .landing ::selection {
-    background: var(--color-ochre);
+    background: var(--color-gold-light);
     color: var(--color-ink);
 }
 
@@ -207,21 +193,11 @@
     }
 }
 
-/* English version (LTR): mirror the home-plan frame so its notches stay on the trailing (end) side */
-[dir='ltr'] .brand-frame {
-    clip-path: polygon(
-        100% 44px, calc(100% - 130px) 44px, calc(100% - 130px) 0,
-        190px 0, 190px 20px, 0 20px,
-        0 100%, calc(100% - 100px) 100%, calc(100% - 100px) calc(100% - 64px), 100% calc(100% - 64px)
-    );
-}
-
-/* English typography per the brand guidelines: Noto Sans for text, Oswald for headings and big numbers */
+/* English typography: Noto Sans throughout, bold headings */
 .landing:lang(en) {
     font-family: 'Noto Sans', 'Noto Sans Arabic', system-ui, sans-serif;
 }
 .landing:lang(en) :is(h1, h2, h3, .brand-display) {
     font-family: var(--font-en);
-    font-weight: 600;
-    letter-spacing: 0.005em;
+    font-weight: 700;
 }

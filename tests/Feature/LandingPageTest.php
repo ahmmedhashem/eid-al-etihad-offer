@@ -54,12 +54,12 @@ class LandingPageTest extends TestCase
             'phone' => '+971 50 123 4567',
             'plot_type' => 'تاون هاوس',
             'payment_method' => 'كاش (خصم 35%)',
-            'attribution' => ['utm_source' => 'facebook', 'utm_campaign' => 'eid55', 'fbclid' => 'abc', 'evil' => 'x'],
+            'attribution' => ['utm_source' => 'facebook', 'utm_campaign' => 'spring26', 'fbclid' => 'abc', 'evil' => 'x'],
         ])->assertRedirect()->assertSessionHas('lead_submitted', true);
 
         $lead = Lead::sole();
         $this->assertSame('facebook', $lead->utm_source);
-        $this->assertSame('eid55', $lead->utm_campaign);
+        $this->assertSame('spring26', $lead->utm_campaign);
         $this->assertSame('abc', $lead->fbclid);
         $this->assertSame('new', $lead->status);
         $this->assertSame('ar', $lead->locale);

@@ -31,7 +31,6 @@ class UpdateContentRequest extends FormRequest
 
             'content.brand.logo' => $image,
             'content.brand.logo_footer' => $image,
-            'content.campaign.cobrand_logo' => $image,
             'content.seo.og_image' => $image,
             'content.hero.image' => $image,
             'content.hero.image_mobile' => $image,

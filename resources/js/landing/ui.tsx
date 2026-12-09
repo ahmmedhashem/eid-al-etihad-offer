@@ -1,7 +1,6 @@
 import { cn } from '@/lib/utils';
 import { Dumbbell, Moon, Route, School, ShieldCheck, ShoppingBag, SquareParking, Stethoscope, Store, TreePine, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useLandingI18n } from './i18n';
 import type { AmenityIcon } from './types';
 
 export const FORM_ANCHOR = 'lead-form';
@@ -98,7 +97,7 @@ export function SectionHeading({
 }) {
     return (
         <div className={cn('flex flex-col gap-3', center && 'items-center text-center', className)}>
-            {eyebrow && <p className={cn('text-[15px] font-bold', light ? 'text-sand' : 'text-terra-dark')}>{eyebrow}</p>}
+            {eyebrow && <p className={cn('text-[15px] font-bold', light ? 'text-sand' : 'text-gold-dark')}>{eyebrow}</p>}
             <h2 className={cn('text-3xl leading-[1.3] font-extrabold md:text-[40px]', light ? 'text-white' : 'text-ink')}>{title}</h2>
             {subtitle && <p className={cn('max-w-[760px] text-lg leading-relaxed', light ? 'text-white/90' : 'text-soft')}>{subtitle}</p>}
         </div>
@@ -127,13 +126,13 @@ export function CtaButton({
     href?: string;
 }) {
     const styles: Record<ButtonVariant, string> = {
-        primary: 'bg-flag-red text-white hover:bg-flag-red-dark',
+        primary: 'bg-brand text-white hover:bg-brand-dark',
         dark: 'bg-ink text-white hover:bg-black',
         'outline-light': 'border-[1.5px] border-white/70 text-white hover:bg-white/10',
         outline: 'border-[1.5px] border-ink/30 text-ink hover:bg-ink/5',
     };
     const cls = cn(
-        'focus-visible:outline-ochre inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-7 py-3 text-[17px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60',
+        'focus-visible:outline-gold-light inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-7 py-3 text-[17px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60',
         styles[variant],
         className,
     );
@@ -152,42 +151,6 @@ export function CtaButton({
 }
 
 /** Celebration accents — per the brand rules they are only placed around frames/containers. */
-type ConfettiPiece = { top?: string; bottom?: string; left?: string; right?: string; w: number; h: number; r: number; c: string };
-
-export function Confetti({ pieces }: { pieces: ConfettiPiece[] }) {
-    const { dir } = useLandingI18n();
-    // Positions are authored for RTL; mirror them for LTR so they follow the mirrored frame.
-    const placed = dir === 'rtl' ? pieces : pieces.map((p) => ({ ...p, left: p.right, right: p.left, r: -p.r }));
-    return (
-        <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
-            {placed.map((p, i) => (
-                <span
-                    key={i}
-                    className="absolute rounded-[1.5px]"
-                    style={{
-                        top: p.top,
-                        bottom: p.bottom,
-                        left: p.left,
-                        right: p.right,
-                        width: p.w,
-                        height: p.h,
-                        transform: `rotate(${p.r}deg)`,
-                        background: p.c,
-                    }}
-                />
-            ))}
-        </div>
-    );
-}
-
-export const BRAND_CONFETTI = {
-    red: '#a93a3d',
-    green: '#4e8a4e',
-    ochre: '#e4ca7c',
-    slate: '#3f6a80',
-    teal: '#3e8b87',
-};
-
 const AMENITY_ICONS: Record<AmenityIcon, LucideIcon> = {
     store: Store,
     bag: ShoppingBag,

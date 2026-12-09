@@ -16,7 +16,7 @@ export type AmenityIcon = 'store' | 'bag' | 'clinic' | 'mosque' | 'tree' | 'scho
 export interface LandingContent {
     brand: { name: string; name_en: string; logo: string | null; logo_footer?: string | null; phone: string; email: string; address: string; license_no: string };
     seo: { title: string; description: string; og_image: string | null };
-    campaign: { badge: string; offer_ends_at: string | null; show_countdown: boolean; cobrand_logo: string | null };
+    campaign: { badge: string; offer_ends_at: string | null; show_countdown: boolean };
     hero: {
         title: string;
         subtitle: string;

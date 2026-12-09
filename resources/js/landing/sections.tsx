@@ -6,8 +6,6 @@ import { LeadForm } from './lead-form';
 import type { LandingContent, SectionKey } from './types';
 import {
     AmenityGlyph,
-    BRAND_CONFETTI as C,
-    Confetti,
     Container,
     CtaButton,
     FORM_ANCHOR,
@@ -68,7 +66,7 @@ function BrandLogo({ content, light }: P & { light?: boolean }) {
     return (
         <div className="flex flex-col leading-tight">
             <span className={cn('text-lg font-extrabold whitespace-nowrap sm:text-[22px]', light ? 'text-white' : 'text-ink')}>{b.name}</span>
-            <span className={cn('font-en text-[10px] font-semibold tracking-wide whitespace-nowrap', light ? 'text-ochre' : 'text-terra-dark')}>
+            <span className={cn('font-en text-[10px] font-semibold tracking-wide whitespace-nowrap', light ? 'text-gold-light' : 'text-gold-dark')}>
                 {b.name_en}
             </span>
         </div>
@@ -91,15 +89,8 @@ export function Header({ content }: P) {
     return (
         <header className={cn('border-line bg-cream/95 sticky top-0 z-40 border-b backdrop-blur transition-shadow', scrolled && 'shadow-md')}>
             <Container className="flex h-[76px] items-center justify-between gap-4 xl:gap-6">
-                {/* Co-branding lock-up: company logo | divider | official Eid Al Etihad logo (uploaded in the dashboard) */}
-                <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+                <div className="flex shrink-0 items-center">
                     <BrandLogo content={content} />
-                    {content.campaign.cobrand_logo && (
-                        <>
-                            <span className="bg-ink/30 h-9 w-px" aria-hidden />
-                            <img src={content.campaign.cobrand_logo} alt={ui.cobrandAlt} className="h-9 w-auto sm:h-11" />
-                        </>
-                    )}
                 </div>
                 {/* Full nav only where it fits on one line; smaller screens use the CTA + language switch */}
                 <nav className="hidden items-center gap-6 xl:flex" aria-label={ui.navLabel}>
@@ -115,7 +106,7 @@ export function Header({ content }: P) {
                         href={telHref(content.brand.phone)}
                         onClick={() => trackCall('header', locale)}
                         dir="ltr"
-                        className="text-ink hover:text-terra hidden font-bold whitespace-nowrap 2xl:inline"
+                        className="text-ink hover:text-gold hidden font-bold whitespace-nowrap 2xl:inline"
                     >
                         {content.brand.phone}
                     </a>
@@ -137,7 +128,7 @@ export function Hero({ content }: P) {
         const [w, hgt] = h.image_size ?? [2560, 1440];
         const mobileSet = h.image_mobile ? (srcSetFor(h.image_mobile) ?? h.image_mobile) : null;
         return (
-            <section className="bg-slate relative">
+            <section className="bg-charcoal relative">
                 {/* The visible text is inside the photo; keep a real headline for Google and screen readers. */}
                 <h1 className="sr-only">{title}</h1>
                 <picture>
@@ -173,7 +164,7 @@ function HeroTextFrame({ content }: P) {
     const h = content.hero;
     return (
         // Full-bleed background photo filling the first screen (below the sticky header).
-        <section className="bg-slate relative isolate flex overflow-hidden md:min-h-[calc(100svh-76px)]">
+        <section className="bg-charcoal relative isolate flex overflow-hidden md:min-h-[calc(100svh-76px)]">
             {h.image ? (
                 <img
                     src={h.image}
@@ -185,16 +176,16 @@ function HeroTextFrame({ content }: P) {
                     decoding="async"
                 />
             ) : (
-                <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,#3f6a80_0%,#3e8b87_55%,#a9563f_100%)]" />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,#1f2328_0%,#484b4f_55%,#7d6229_100%)]" />
             )}
             {/* Light shade on the frame side only, so the photo stays the hero */}
             <div aria-hidden className="from-ink/45 via-ink/15 absolute inset-0 -z-10 bg-gradient-to-r to-transparent rtl:bg-gradient-to-l" />
 
             <Container className="flex items-center py-16 md:py-24">
                 <div className="relative w-full max-w-[680px]">
-                    <div className="brand-frame bg-cream flex flex-col items-start gap-6 px-6 pt-16 pb-20 sm:px-14">
-                        {/* Campaign hook — the first thing visitors read, so it is styled as a headline, not a tag */}
-                        <p className="brand-display bg-terra rounded-2xl px-5 py-2.5 text-xl leading-snug font-extrabold text-white shadow-sm sm:px-6 sm:py-3 sm:text-[28px]">
+                    <div className="bg-cream flex flex-col items-start gap-6 rounded-3xl px-6 py-12 shadow-xl sm:px-14 sm:py-14">
+                        {/* Campaign hook: the first thing visitors read, so it is styled as a headline, not a tag */}
+                        <p className="brand-display bg-gold rounded-2xl px-5 py-2.5 text-xl leading-snug font-extrabold text-white shadow-sm sm:px-6 sm:py-3 sm:text-[28px]">
                             {content.campaign.badge}
                         </p>
                         <h1 className="text-ink text-[34px] leading-[1.25] font-extrabold sm:text-[46px]">
@@ -210,19 +201,6 @@ function HeroTextFrame({ content }: P) {
                         </ul>
                         <CtaButton onClick={goToForm}>{h.cta_label}</CtaButton>
                     </div>
-                    <Confetti
-                        pieces={[
-                            { top: '-12px', left: '190px', w: 10, h: 24, r: 25, c: C.red },
-                            { top: '-4px', left: '240px', w: 8, h: 8, r: 0, c: C.ochre },
-                            { top: '8px', left: '290px', w: 10, h: 20, r: -30, c: C.green },
-                            { top: '60px', right: '-14px', w: 8, h: 18, r: 15, c: C.slate },
-                            { top: '110px', right: '-18px', w: 9, h: 9, r: 45, c: C.red },
-                            { top: '30px', left: '140px', w: 9, h: 20, r: -20, c: C.teal },
-                            { bottom: '70px', left: '-14px', w: 10, h: 22, r: 30, c: C.ochre },
-                            { bottom: '-10px', left: '130px', w: 10, h: 20, r: -15, c: C.red },
-                            { bottom: '20px', right: '40px', w: 9, h: 18, r: 20, c: C.teal },
-                        ]}
-                    />
                 </div>
             </Container>
         </section>
@@ -238,7 +216,7 @@ export function TrustBar({ content }: P) {
                 <ul className="grid grid-cols-2 gap-y-8 md:grid-cols-4">
                     {content.stats.map((s, i) => (
                         <li key={i} className="flex flex-col items-center gap-1 text-center">
-                            <span className="brand-display text-terra text-2xl font-extrabold md:text-[34px]">{s.value}</span>
+                            <span className="brand-display text-gold text-2xl font-extrabold md:text-[34px]">{s.value}</span>
                             <span className="text-soft text-sm md:text-[15px]">{s.label}</span>
                         </li>
                     ))}
@@ -296,15 +274,15 @@ export function Offers({ content }: P) {
                 <SectionHeading eyebrow={o.eyebrow} title={o.title} />
                 <div className="grid gap-6 md:grid-cols-2">
                     {o.items.map((it, i) => (
-                        <article key={i} className="border-terra flex flex-col gap-2.5 rounded-2xl border-s-[5px] bg-white px-8 py-9 sm:px-10">
-                            <span className="text-terra-dark text-sm font-bold">{it.tag}</span>
+                        <article key={i} className="border-gold flex flex-col gap-2.5 rounded-2xl border-s-[5px] bg-white px-8 py-9 sm:px-10">
+                            <span className="text-gold-dark text-sm font-bold">{it.tag}</span>
                             <p className="brand-display text-ink text-4xl leading-tight font-extrabold sm:text-[52px]">{it.big}</p>
                             <h3 className="text-ink text-[22px] font-bold">{it.title}</h3>
                             <p className="text-soft text-[17px] leading-relaxed">{it.body}</p>
                         </article>
                     ))}
                 </div>
-                <div className="bg-slate flex flex-col items-start justify-between gap-6 rounded-2xl px-8 py-7 md:flex-row md:items-center md:px-10">
+                <div className="bg-charcoal flex flex-col items-start justify-between gap-6 rounded-2xl px-8 py-7 md:flex-row md:items-center md:px-10">
                     <div className="flex flex-col gap-1">
                         <p className="text-[22px] font-bold text-white">{o.urgency_title}</p>
                         <p className="text-base text-white/90">{o.urgency_body}</p>
@@ -322,7 +300,7 @@ export function Offers({ content }: P) {
 function CheckBadge({ className }: { className?: string }) {
     return (
         <span
-            className={cn('bg-terra/15 text-terra mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full', className)}
+            className={cn('bg-gold/15 text-gold mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full', className)}
             aria-hidden
         >
             <Check className="size-4" strokeWidth={2.6} />
@@ -388,7 +366,7 @@ export function Plots({ content }: P) {
     const p = content.plots;
     const { ui } = useLandingI18n();
     return (
-        <Section id="plots" className="bg-slate" background={p.image ? <SectionBackground src={p.image} tintClass="bg-slate/85" /> : undefined}>
+        <Section id="plots" className="bg-charcoal" background={p.image ? <SectionBackground src={p.image} tintClass="bg-charcoal/85" /> : undefined}>
             <div className="flex flex-col gap-10">
                 <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} light />
                 <div className="grid gap-6 md:grid-cols-2">
@@ -398,10 +376,10 @@ export function Plots({ content }: P) {
                             className={cn(
                                 'flex flex-col gap-5 rounded-[18px] border border-white/15 p-8 sm:p-10',
                                 // Over a photo the cards get a solid tint so small text keeps its contrast.
-                                p.image ? 'bg-slate/80 backdrop-blur-sm' : 'bg-white/[0.06]',
+                                p.image ? 'bg-charcoal/80 backdrop-blur-sm' : 'bg-white/[0.06]',
                             )}
                         >
-                            <h3 className="text-ochre text-[32px] leading-tight font-extrabold">{it.name}</h3>
+                            <h3 className="text-gold-light text-[32px] leading-tight font-extrabold">{it.name}</h3>
                             <p className="text-[17px] text-white">{it.description}</p>
                             <dl className="flex flex-col">
                                 {[
@@ -437,7 +415,7 @@ export function Payment({ content }: P) {
                             key={i}
                             className={cn(
                                 'flex flex-col gap-6 rounded-[18px] p-8 sm:p-10',
-                                pl.highlight ? 'border-terra bg-sand border-2' : 'border-line border bg-white',
+                                pl.highlight ? 'border-gold bg-sand border-2' : 'border-line border bg-white',
                             )}
                         >
                             <div className="flex items-center justify-between gap-4">
@@ -446,7 +424,7 @@ export function Payment({ content }: P) {
                                     <span
                                         className={cn(
                                             'rounded-full px-3.5 py-1 text-sm font-bold',
-                                            pl.highlight ? 'bg-terra text-white' : 'bg-cream text-ink',
+                                            pl.highlight ? 'bg-gold text-white' : 'bg-cream text-ink',
                                         )}
                                     >
                                         {pl.tag}
@@ -525,7 +503,7 @@ export function Amenities({ content }: P) {
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
                     {a.items.map((it, i) => (
                         <li key={i} className="bg-cream flex flex-col items-center gap-4 rounded-2xl px-4 py-8 text-center">
-                            <span className="bg-sand text-terra flex size-16 items-center justify-center rounded-full">
+                            <span className="bg-sand text-gold flex size-16 items-center justify-center rounded-full">
                                 <AmenityGlyph icon={it.icon} className="size-7" />
                             </span>
                             <span className="text-ink text-lg font-bold">{it.label}</span>
@@ -550,10 +528,10 @@ export function Location({ content }: P) {
                         {l.drive_times.map((d, i) => (
                             <li key={i} className="border-line flex items-center justify-between border-b py-3.5">
                                 <span className="text-ink flex items-center gap-3 text-[17px] font-semibold">
-                                    <Clock className="text-terra size-5" aria-hidden />
+                                    <Clock className="text-gold size-5" aria-hidden />
                                     {d.place}
                                 </span>
-                                <span className="text-terra-dark text-[17px] font-bold">
+                                <span className="text-gold-dark text-[17px] font-bold">
                                     {d.minutes} {ui.minutes}
                                 </span>
                             </li>
@@ -577,7 +555,7 @@ export function Location({ content }: P) {
                     />
                 ) : (
                     <div className="bg-stone flex aspect-[14/13] w-full flex-col items-center justify-center gap-3 rounded-[20px] text-center">
-                        <MapPin className="text-terra size-11" aria-hidden />
+                        <MapPin className="text-gold size-11" aria-hidden />
                         <p className="text-ink text-[17px] font-bold">{l.title}</p>
                     </div>
                 )}
@@ -614,7 +592,7 @@ export function Experience({ content }: P) {
                     <div className="grid gap-6 md:grid-cols-3">
                         {testimonials.map((t, i) => (
                             <figure key={i} className="bg-cream flex flex-col gap-4 rounded-2xl p-8">
-                                <span className="font-en text-terra text-5xl leading-none" aria-hidden>
+                                <span className="font-en text-gold text-5xl leading-none" aria-hidden>
                                     ”
                                 </span>
                                 <blockquote className="text-ink flex-1 text-[17px] leading-[1.7]">{t.quote}</blockquote>
@@ -623,7 +601,7 @@ export function Experience({ content }: P) {
                                         <p className="text-ink font-bold">{t.name}</p>
                                         <p className="text-soft text-sm">{t.project}</p>
                                     </div>
-                                    <span className="text-terra flex gap-0.5" role="img" aria-label={ui.fiveStars}>
+                                    <span className="text-gold flex gap-0.5" role="img" aria-label={ui.fiveStars}>
                                         {Array.from({ length: 5 }).map((_, k) => (
                                             <Star key={k} className="size-4 fill-current" aria-hidden />
                                         ))}
@@ -641,7 +619,7 @@ export function Experience({ content }: P) {
 export function FinalCta({ content }: P) {
     const f = content.form;
     return (
-        <section id="register" className="bg-terra py-16 md:py-28">
+        <section id="register" className="bg-gold py-16 md:py-28">
             <Container className="grid items-center gap-12 lg:grid-cols-[1fr_460px]">
                 <div className="flex flex-col items-start gap-7">
                     <p className="text-[15px] font-bold text-white">{f.final_eyebrow}</p>
@@ -652,7 +630,7 @@ export function FinalCta({ content }: P) {
                     <ul className="flex flex-col gap-3.5">
                         {f.benefits.filter(Boolean).map((b) => (
                             <li key={b} className="flex items-center gap-3 text-[17px] font-semibold text-white">
-                                <CheckBadge className="bg-ochre/25 text-ochre mt-0" />
+                                <CheckBadge className="bg-gold-light/25 text-gold-light mt-0" />
                                 {b}
                             </li>
                         ))}
@@ -677,7 +655,7 @@ export function Faq({ content }: P) {
                     {q.items.map((it, i) => {
                         const isOpen = open === i;
                         return (
-                            <li key={i} className={cn('rounded-[14px] border bg-white', isOpen ? 'border-terra' : 'border-line')}>
+                            <li key={i} className={cn('rounded-[14px] border bg-white', isOpen ? 'border-gold' : 'border-line')}>
                                 <h3>
                                     <button
                                         type="button"
@@ -688,9 +666,9 @@ export function Faq({ content }: P) {
                                     >
                                         {it.q}
                                         {isOpen ? (
-                                            <Minus className="text-terra size-5 shrink-0" aria-hidden />
+                                            <Minus className="text-gold size-5 shrink-0" aria-hidden />
                                         ) : (
-                                            <Plus className="text-terra size-5 shrink-0" aria-hidden />
+                                            <Plus className="text-gold size-5 shrink-0" aria-hidden />
                                         )}
                                     </button>
                                 </h3>
@@ -725,7 +703,7 @@ export function Footer({ content }: P) {
                         <p className="max-w-[360px] text-[15px] leading-relaxed text-white/65">{content.footer.about}</p>
                     </div>
                     <nav className="flex flex-col gap-2.5" aria-label={ui.quickLinks}>
-                        <p className="text-ochre font-bold">{ui.quickLinks}</p>
+                        <p className="text-gold-light font-bold">{ui.quickLinks}</p>
                         {navItems(ui, enabled).map((n) => (
                             <a key={n.key} href={`#${n.key}`} className="text-[15px] text-white/75 hover:text-white">
                                 {n.label}
@@ -733,7 +711,7 @@ export function Footer({ content }: P) {
                         ))}
                     </nav>
                     <div className="flex flex-col gap-2.5 text-[15px] text-white/75">
-                        <p className="text-ochre font-bold">{ui.contactUs}</p>
+                        <p className="text-gold-light font-bold">{ui.contactUs}</p>
                         <a
                             id={TRACKING_IDS.callFooter}
                             href={telHref(b.phone)}

@@ -80,7 +80,7 @@ function Field({ label, error, children, htmlFor }: { label: string; error?: str
             </label>
             {children}
             {error && (
-                <p className="text-flag-red text-sm font-medium" role="alert">
+                <p className="text-brand text-sm font-medium" role="alert">
                     {error}
                 </p>
             )}
@@ -89,7 +89,7 @@ function Field({ label, error, children, htmlFor }: { label: string; error?: str
 }
 
 const inputCls =
-    'h-[52px] w-full rounded-[10px] border border-line bg-white px-4 text-[15px] text-ink placeholder:text-soft/70 focus:border-slate focus:ring-2 focus:ring-slate/25 focus:outline-none aria-[invalid=true]:border-flag-red';
+    'h-[52px] w-full rounded-[10px] border border-line bg-white px-4 text-[15px] text-ink placeholder:text-soft/70 focus:border-charcoal focus:ring-2 focus:ring-charcoal/25 focus:outline-none aria-[invalid=true]:border-brand';
 
 export function LeadForm({
     content,
@@ -147,7 +147,7 @@ export function LeadForm({
         >
             {done ? (
                 <div className="flex flex-col items-center gap-4 py-10 text-center" role="status" aria-live="polite">
-                    <CheckCircle2 className="text-flag-green size-14" aria-hidden />
+                    <CheckCircle2 className="text-success size-14" aria-hidden />
                     <h3 className="text-ink text-2xl font-bold">{f.success_title}</h3>
                     <p className="text-soft text-[15px] leading-relaxed">{f.success_body}</p>
                 </div>

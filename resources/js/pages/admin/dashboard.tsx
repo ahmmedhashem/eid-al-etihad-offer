@@ -86,7 +86,7 @@ export default function Dashboard({ stats, byStatus, series, sources, latest, ca
                     <Card>
                         <CardHeader>
                             <CardTitle>Campaign</CardTitle>
-                            <CardDescription>Eid Al Etihad offer</CardDescription>
+                            <CardDescription>Current offer</CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-col gap-4 text-sm">
                             <div className="flex items-center gap-3">

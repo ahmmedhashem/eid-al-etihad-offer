@@ -24,7 +24,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#a9563f">
+        <meta name="theme-color" content="#7d6229">
         <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
 
         @if ($isLanding && $seo)
@@ -70,12 +70,12 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         @if ($isEn)
-            {{-- Brand guidelines: Oswald (primary English) for headings, Noto Sans (secondary English) for text --}}
-            @php $fontCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@600&family=Oswald:wght@600&display=swap'; @endphp
+            {{-- English: Noto Sans for text and headings --}}
+            @php $fontCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@600&display=swap'; @endphp
             <link rel="preload" as="style" href="{{ $fontCss }}" onload="this.onload=null;this.rel='stylesheet'">
             <noscript><link rel="stylesheet" href="{{ $fontCss }}"></noscript>
         @elseif ($isLanding)
-            @php $fontCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Oswald:wght@600&display=swap'; @endphp
+            @php $fontCss = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap'; @endphp
             <link rel="preload" as="style" href="{{ $fontCss }}" onload="this.onload=null;this.rel='stylesheet'">
             <noscript><link rel="stylesheet" href="{{ $fontCss }}"></noscript>
         @else

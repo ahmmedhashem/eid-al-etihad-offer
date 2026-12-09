@@ -31,7 +31,7 @@ class LandingContent
     /** Language-independent values. "*" matches every item of a list (copied by position). */
     public const SHARED = [
         'brand.logo', 'brand.logo_footer', 'brand.phone', 'brand.email', 'brand.license_no',
-        'campaign.offer_ends_at', 'campaign.show_countdown', 'campaign.cobrand_logo',
+        'campaign.offer_ends_at', 'campaign.show_countdown',
         'seo.og_image',
         'project.image', 'plots.image', 'gallery.images',
         'location.map_embed_url', 'location.map_link',
@@ -40,7 +40,7 @@ class LandingContent
     ];
 
     /** Fields that are legitimately null when empty; every other empty value is stored as "". */
-    private const NULLABLE_KEYS = ['logo', 'logo_footer', 'cobrand_logo', 'og_image', 'image', 'image_mobile', 'url', 'offer_ends_at'];
+    private const NULLABLE_KEYS = ['logo', 'logo_footer', 'og_image', 'image', 'image_mobile', 'url', 'offer_ends_at'];
 
     public static function get(string $locale = 'ar'): array
     {
@@ -250,14 +250,13 @@ class LandingContent
             ],
             'seo' => [
                 'title' => 'قطع أراضي على طريق مليحة بدون دفعة أولى | الراسخون للعقارات',
-                'description' => 'قطع سكنية استثمارية وتاون هاوس بتصريح G+2 في الشارقة. خصم 35% عند الدفع كاش أو أقساط مباشرة مع المطوّر بدون بنك — عروض عيد الاتحاد.',
+                'description' => 'قطع سكنية استثمارية وتاون هاوس بتصريح G+2 في الشارقة. خصم 35% عند الدفع كاش أو أقساط مباشرة مع المطوّر بدون بنك.',
                 'og_image' => null,
             ],
             'campaign' => [
-                'badge' => 'عروض عيد الاتحاد 55  •  لفترة محدودة',
+                'badge' => 'عروض حصرية  •  لفترة محدودة',
                 'offer_ends_at' => '2026-12-31',
                 'show_countdown' => true,
-                'cobrand_logo' => null,
             ],
             'hero' => [
                 'title' => "امتلك قطعتك على طريق مليحة\nبدون دفعة أولى",
@@ -274,13 +273,13 @@ class LandingContent
                 ['value' => 'رخصة [رقم]', 'label' => 'مطوّر مرخّص في عجمان'],
             ],
             'offers' => [
-                'eyebrow' => 'عروض عيد الاتحاد',
+                'eyebrow' => 'عروض حصرية',
                 'title' => 'اختر العرض الأنسب لك',
                 'items' => [
                     ['tag' => 'أفضل سعر', 'big' => 'خصم 35%', 'title' => 'عند الدفع كاش', 'body' => 'وفّر على سعر القطعة بالكامل خلال فترة العرض.'],
                     ['tag' => 'أسهل بداية', 'big' => 'بدون دفعة أولى', 'title' => 'أقساط مباشرة مع المطوّر', 'body' => 'ابدأ بامتلاك قطعتك بدون بنك. مدة السداد: [مدة السداد].'],
                 ],
-                'urgency_title' => 'العرض ساري حتى نهاية عروض عيد الاتحاد',
+                'urgency_title' => 'العرض ساري لفترة محدودة',
                 'urgency_body' => 'القطع المتاحة محدودة — الأولوية لمن يسجّل أولًا.',
                 'urgency_cta' => 'احجز قطعتك الآن',
             ],
@@ -382,7 +381,7 @@ class LandingContent
             'form' => [
                 'title' => 'سجّل اهتمامك الآن',
                 'subtitle' => 'اترك بياناتك وسيتواصل معك مستشارنا خلال [مدة] بقائمة الأسعار والقطع المتاحة.',
-                'final_eyebrow' => 'عروض عيد الاتحاد',
+                'final_eyebrow' => 'عروض حصرية',
                 'final_title' => "سجّل اهتمامك واحجز قطعتك\nقبل انتهاء العرض",
                 'final_body' => 'اترك بياناتك وسيتواصل معك أحد مستشارينا خلال [مدة] بقائمة الأسعار والمساحات المتاحة.',
                 'final_form_title' => 'احجز قطعتك الآن',

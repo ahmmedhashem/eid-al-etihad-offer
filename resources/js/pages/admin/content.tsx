@@ -45,14 +45,6 @@ function buildTabs(amenityIcons: string[]): { key: string; title: string; fields
                 },
                 { type: 'toggle', key: 'campaign.show_countdown', shared: true, label: 'Show countdown in the offers section' },
                 {
-                    type: 'image',
-                    key: 'campaign.cobrand_logo',
-                    shared: true,
-                    label: 'Eid Al Etihad logo (co-branding)',
-                    size: { h: 88, note: 'transparent PNG; shown 44 px tall in the header' },
-                    help: 'Upload the official logo file from the brand guidelines asset link only (PNG/WebP). Do not edit, recolour or redraw it.',
-                },
-                {
                     type: 'textarea',
                     key: 'hero.title',
                     label: 'Headline',

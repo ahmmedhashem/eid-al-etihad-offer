@@ -23,14 +23,13 @@ class EnglishContent
             ],
             'seo' => [
                 'title' => 'Plots on Maliha Road with no down payment | Al Rasikhoon Real Estate',
-                'description' => 'Residential investment and townhouse plots with G+2 permit in Sharjah. 35% off for cash, or direct developer instalments with no bank — Eid Al Etihad offers.',
+                'description' => 'Residential investment and townhouse plots with G+2 permit in Sharjah. 35% off for cash, or direct developer instalments with no bank.',
                 'og_image' => null,
             ],
             'campaign' => [
-                'badge' => 'Eid Al Etihad 55 offers  •  Limited time',
+                'badge' => 'Exclusive offers  •  Limited time',
                 'offer_ends_at' => '2026-12-31',
                 'show_countdown' => true,
-                'cobrand_logo' => null,
             ],
             'hero' => [
                 'title' => "Own your plot on Maliha Road\nwith no down payment",
@@ -47,13 +46,13 @@ class EnglishContent
                 ['value' => 'Licence [no.]', 'label' => 'Licensed developer in Ajman'],
             ],
             'offers' => [
-                'eyebrow' => 'Eid Al Etihad offers',
+                'eyebrow' => 'Exclusive offers',
                 'title' => 'Choose the offer that suits you',
                 'items' => [
                     ['tag' => 'Best price', 'big' => '35% off', 'title' => 'When you pay cash', 'body' => 'Save on the full plot price during the offer period.'],
                     ['tag' => 'Easiest start', 'big' => 'No down payment', 'title' => 'Direct developer instalments', 'body' => 'Start owning your plot with no bank. Payment period: [period].'],
                 ],
-                'urgency_title' => 'Valid until the end of the Eid Al Etihad offers',
+                'urgency_title' => 'Offer valid for a limited time',
                 'urgency_body' => 'Plots are limited — priority goes to those who register first.',
                 'urgency_cta' => 'Book your plot now',
             ],
@@ -155,7 +154,7 @@ class EnglishContent
             'form' => [
                 'title' => 'Register your interest',
                 'subtitle' => 'Leave your details and our advisor will contact you within [time] with prices and available plots.',
-                'final_eyebrow' => 'Eid Al Etihad offers',
+                'final_eyebrow' => 'Exclusive offers',
                 'final_title' => "Register now and book your plot\nbefore the offer ends",
                 'final_body' => 'Leave your details and one of our advisors will contact you within [time] with prices and available plot sizes.',
                 'final_form_title' => 'Book your plot now',

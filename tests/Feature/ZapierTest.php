@@ -33,7 +33,7 @@ class ZapierTest extends TestCase
             'phone' => '+971 50 123 4567',
             'plot_type' => 'تاون هاوس',
             'payment_method' => 'كاش (خصم 35%)',
-            'attribution' => ['utm_source' => 'facebook', 'utm_campaign' => 'eid55', 'fbclid' => 'fb-1'],
+            'attribution' => ['utm_source' => 'facebook', 'utm_campaign' => 'spring26', 'fbclid' => 'fb-1'],
             ...$extra,
         ])->assertSessionHasNoErrors();
     }
@@ -50,7 +50,7 @@ class ZapierTest extends TestCase
             && $r['mobile'] === '+971 50 123 4567'
             && $r['plot_type'] === 'تاون هاوس'
             && $r['language'] === 'en'
-            && $r['utm_campaign'] === 'eid55'
+            && $r['utm_campaign'] === 'spring26'
             && $r['fbclid'] === 'fb-1'
             && $r['page_url'] === url('/en'));
 
