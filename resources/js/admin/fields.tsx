@@ -192,6 +192,23 @@ function ImageField({
     const [busy, setBusy] = useState(false);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const [actual, setActual] = useState<{ w: number; h: number } | null>(null);
+    const [dragging, setDragging] = useState(false);
+    const handleFile = async (file: File | undefined) => {
+        if (!file || busy) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+            setUploadError('Please choose a JPG, PNG or WebP image.');
+            return;
+        }
+        setBusy(true);
+        setUploadError(null);
+        try {
+            onChange(await uploadImage(file));
+        } catch (err) {
+            setUploadError((err as Error).message);
+        } finally {
+            setBusy(false);
+        }
+    };
     // Warn when the uploaded file is clearly smaller than recommended (it would look blurry).
     const tooSmall = !!(actual && size && ((size.w && actual.w < size.w * 0.75) || (size.h && actual.h < size.h * 0.75)));
     return (
@@ -206,8 +223,28 @@ function ImageField({
                 </p>
             )}
             <div className="flex items-center gap-3">
-                <div className="bg-muted flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-md border">
-                    {value ? (
+                {/* The preview box is a click / drop target too, not just decoration */}
+                <label
+                    htmlFor={id}
+                    title="Click to choose a photo, or drop one here"
+                    onDragOver={(e) => {
+                        e.preventDefault();
+                        setDragging(true);
+                    }}
+                    onDragLeave={() => setDragging(false)}
+                    onDrop={(e) => {
+                        e.preventDefault();
+                        setDragging(false);
+                        void handleFile(e.dataTransfer.files?.[0]);
+                    }}
+                    className={cn(
+                        'bg-muted hover:border-foreground/40 relative flex size-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border transition-colors',
+                        dragging && 'border-primary ring-primary/30 ring-2',
+                    )}
+                >
+                    {busy ? (
+                        <LoaderCircle className="text-muted-foreground size-6 animate-spin" />
+                    ) : value ? (
                         <img
                             src={value}
                             alt=""
@@ -217,7 +254,7 @@ function ImageField({
                     ) : (
                         <ImagePlus className="text-muted-foreground size-6" />
                     )}
-                </div>
+                </label>
                 <div className="flex flex-wrap gap-2">
                     <Button type="button" variant="outline" size="sm" asChild disabled={busy}>
                         <label htmlFor={id} className="cursor-pointer">
@@ -235,19 +272,10 @@ function ImageField({
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         className="sr-only"
-                        onChange={async (e) => {
+                        onChange={(e) => {
                             const file = e.target.files?.[0];
                             e.target.value = '';
-                            if (!file) return;
-                            setBusy(true);
-                            setUploadError(null);
-                            try {
-                                onChange(await uploadImage(file));
-                            } catch (err) {
-                                setUploadError((err as Error).message);
-                            } finally {
-                                setBusy(false);
-                            }
+                            void handleFile(file);
                         }}
                     />
                 </div>
