@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { Dumbbell, Moon, Route, School, ShieldCheck, ShoppingBag, SquareParking, Stethoscope, Store, TreePine, type LucideIcon } from 'lucide-react';
+import { BadgePercent, Banknote, CalendarCheck, Dumbbell, Globe, Handshake, MapPin, Moon, Route, School, ShieldCheck, ShoppingBag, SquareParking, Stethoscope, Store, TreePine, Wallet, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AmenityIcon } from './types';
 
@@ -162,6 +162,13 @@ const AMENITY_ICONS: Record<AmenityIcon, LucideIcon> = {
     parking: SquareParking,
     road: Route,
     shield: ShieldCheck,
+    globe: Globe,
+    wallet: Wallet,
+    'calendar-check': CalendarCheck,
+    handshake: Handshake,
+    banknote: Banknote,
+    'badge-percent': BadgePercent,
+    'map-pin': MapPin,
 };
 
 export function AmenityGlyph({ icon, className }: { icon: AmenityIcon; className?: string }) {

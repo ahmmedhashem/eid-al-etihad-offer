@@ -26,7 +26,7 @@ class LandingContent
     /** Sections that can be reordered but never hidden: the final section holds the page's only lead form. */
     public const ALWAYS_ON = ['final_cta'];
 
-    public const AMENITY_ICONS = ['store', 'bag', 'clinic', 'mosque', 'tree', 'school', 'gym', 'parking', 'road', 'shield'];
+    public const AMENITY_ICONS = ['store', 'bag', 'clinic', 'mosque', 'tree', 'school', 'gym', 'parking', 'road', 'shield', 'globe', 'wallet', 'calendar-check', 'handshake', 'banknote', 'badge-percent', 'map-pin'];
 
     /** Language-independent values. "*" matches every item of a list (copied by position). */
     public const SHARED = [

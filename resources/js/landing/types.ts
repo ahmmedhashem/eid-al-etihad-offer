@@ -13,7 +13,7 @@ export type SectionKey =
     | 'final_cta'
     | 'faq';
 
-export type AmenityIcon = 'store' | 'bag' | 'clinic' | 'mosque' | 'tree' | 'school' | 'gym' | 'parking' | 'road' | 'shield';
+export type AmenityIcon = 'store' | 'bag' | 'clinic' | 'mosque' | 'tree' | 'school' | 'gym' | 'parking' | 'road' | 'shield' | 'globe' | 'wallet' | 'calendar-check' | 'handshake' | 'banknote' | 'badge-percent' | 'map-pin';
 
 export interface LandingContent {
     brand: {
