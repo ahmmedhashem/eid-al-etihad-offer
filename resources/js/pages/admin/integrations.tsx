@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { AlertTriangle, CheckCircle2, LoaderCircle, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 type Tracking = {
     gtm_id: string;
@@ -24,7 +24,7 @@ interface Props {
 }
 
 export default function Integrations({ zapier, tracking, stats, fields }: Props) {
-    const { flash } = usePage<{ flash: { success?: string } }>().props;
+    const { flash } = usePage<{ flash: { success?: string; warning?: string } }>().props;
     const [testing, setTesting] = useState(false);
     const { data, setData, put, processing, errors, isDirty } = useForm({
         webhook_url: zapier.webhook_url ?? '',
@@ -36,12 +36,24 @@ export default function Integrations({ zapier, tracking, stats, fields }: Props)
         put('/dashboard/integrations', { preserveScroll: true });
     };
 
-    const sendTest = () =>
+    // Leaving the page with an edited webhook URL would silently drop it.
+    useEffect(() => {
+        const warn = (e: BeforeUnloadEvent) => {
+            if (isDirty) e.preventDefault();
+        };
+        window.addEventListener('beforeunload', warn);
+        return () => window.removeEventListener('beforeunload', warn);
+    }, [isDirty]);
+
+    const postTest = () =>
         router.post(
             '/dashboard/integrations/test',
             { webhook_url: data.webhook_url },
             { preserveScroll: true, preserveState: true, onStart: () => setTesting(true), onFinish: () => setTesting(false) },
         );
+
+    // A changed URL is saved first, so the test never goes to a link the page then forgets.
+    const sendTest = () => (isDirty ? put('/dashboard/integrations', { preserveScroll: true, onSuccess: postTest }) : postTest());
 
     return (
         <AppLayout breadcrumbs={[{ title: 'Integrations', href: '/dashboard/integrations' }]}>
@@ -56,6 +68,13 @@ export default function Integrations({ zapier, tracking, stats, fields }: Props)
                     <div className="flex items-start gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200">
                         <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
                         {flash.success}
+                    </div>
+                )}
+
+                {flash?.warning && (
+                    <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+                        <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+                        {flash.warning}
                     </div>
                 )}
 
@@ -109,7 +128,7 @@ export default function Integrations({ zapier, tracking, stats, fields }: Props)
                                 </Button>
                                 <Button type="button" variant="outline" onClick={sendTest} disabled={testing || !data.webhook_url}>
                                     {testing ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
-                                    Send test lead
+                                    {isDirty ? 'Save & send test lead' : 'Send test lead'}
                                 </Button>
                             </div>
                         </CardContent>

@@ -30,7 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Instead of a dead-end "419 Page Expired" screen, go back to the form with a fresh token and a short note.
         $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
             if ($response->getStatusCode() === 419 && ($e instanceof TokenMismatchException || $e->getPrevious() instanceof TokenMismatchException)) {
-                return back()->with('status', 'Your session expired. Please sign in again.');
+                // Signed-in admins (dashboard forms) get a visible "not saved" warning; everyone else is asked to sign in again.
+                return $request->user()
+                    ? back()->with('warning', 'Not saved because the page was out of date. Check your change and click Save again.')
+                    : back()->with('status', 'Your session expired. Please sign in again.');
             }
 
             return $response;
