@@ -525,12 +525,13 @@ export function Location({ content }: P) {
     const l = content.location;
     const points = l.points.filter((p) => p.title.trim() || p.body.trim());
     const size = l.image_size;
+    const hasPoints = points.length > 0;
 
     return (
         <Section id="location" className="bg-cream">
             <div className="flex flex-col gap-10">
                 <SectionHeading eyebrow={l.eyebrow} title={l.title} subtitle={l.body} />
-                <div className="grid items-start gap-6 lg:grid-cols-[400px_1fr] lg:gap-8">
+                <div className={cn('grid items-start gap-6 lg:gap-8', hasPoints && 'lg:grid-cols-[400px_1fr]')}>
                     {/* Map screenshot uploaded in the dashboard, shown whole (never cropped) so every marker stays visible */}
                     {l.image ? (
                         <a
@@ -543,7 +544,7 @@ export function Location({ content }: P) {
                             <img
                                 src={l.image}
                                 srcSet={srcSetFor(l.image)}
-                                sizes="(min-width: 1024px) 780px, 100vw"
+                                sizes={hasPoints ? '(min-width: 1024px) 780px, 100vw' : '(min-width: 1280px) 1200px, 100vw'}
                                 width={size?.[0]}
                                 height={size?.[1]}
                                 alt={l.title}
@@ -558,46 +559,48 @@ export function Location({ content }: P) {
                             <p className="text-ink text-[17px] font-bold">{l.title}</p>
                         </div>
                     )}
-                    <ol className="flex flex-col gap-4">
-                        {points.map((p, i) => {
-                            const directions =
-                                typeof p.lat === 'number' && typeof p.lng === 'number'
-                                    ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
-                                    : p.map_link.startsWith('https://')
-                                      ? p.map_link
-                                      : '';
-                            return (
-                                <li key={i} className="border-line flex items-start gap-4 rounded-[18px] border bg-white p-5 sm:p-6">
-                                    <span
-                                        className="bg-brand flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white"
-                                        aria-hidden
-                                    >
-                                        {i + 1}
-                                    </span>
-                                    <div className="flex flex-col gap-1.5">
-                                        {p.type && (
-                                            <span className="bg-sand text-gold-dark self-start rounded-full px-3 py-0.5 text-[13px] font-bold">
-                                                {p.type}
-                                            </span>
-                                        )}
-                                        <h3 className="text-ink text-lg leading-snug font-bold">{p.title}</h3>
-                                        <p className="text-soft text-[15px] leading-relaxed">{p.body}</p>
-                                        {directions && (
-                                            <a
-                                                href={directions}
-                                                target="_blank"
-                                                rel="noopener"
-                                                className="text-gold-dark hover:text-ink mt-1 inline-flex items-center gap-1.5 self-start text-sm font-bold"
-                                            >
-                                                <MapPin className="size-4" aria-hidden />
-                                                {l.cta_label}
-                                            </a>
-                                        )}
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ol>
+                    {hasPoints && (
+                        <ol className="flex flex-col gap-4">
+                            {points.map((p, i) => {
+                                const directions =
+                                    typeof p.lat === 'number' && typeof p.lng === 'number'
+                                        ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
+                                        : p.map_link.startsWith('https://')
+                                          ? p.map_link
+                                          : '';
+                                return (
+                                    <li key={i} className="border-line flex items-start gap-4 rounded-[18px] border bg-white p-5 sm:p-6">
+                                        <span
+                                            className="bg-brand flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-extrabold text-white"
+                                            aria-hidden
+                                        >
+                                            {i + 1}
+                                        </span>
+                                        <div className="flex flex-col gap-1.5">
+                                            {p.type && (
+                                                <span className="bg-sand text-gold-dark self-start rounded-full px-3 py-0.5 text-[13px] font-bold">
+                                                    {p.type}
+                                                </span>
+                                            )}
+                                            <h3 className="text-ink text-lg leading-snug font-bold">{p.title}</h3>
+                                            <p className="text-soft text-[15px] leading-relaxed">{p.body}</p>
+                                            {directions && (
+                                                <a
+                                                    href={directions}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    className="text-gold-dark hover:text-ink mt-1 inline-flex items-center gap-1.5 self-start text-sm font-bold"
+                                                >
+                                                    <MapPin className="size-4" aria-hidden />
+                                                    {l.cta_label}
+                                                </a>
+                                            )}
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ol>
+                    )}
                 </div>
             </div>
         </Section>
