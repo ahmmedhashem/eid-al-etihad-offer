@@ -125,8 +125,10 @@ function buildTabs(amenityIcons: string[]): { key: string; title: string; fields
                 {
                     type: 'repeater',
                     key: 'project.features',
-                    label: 'Features',
-                    itemTitle: 'Feature',
+                    label: 'Columns under the photo',
+                    help: 'Exactly 3 columns, each with a title and details.',
+                    itemTitle: 'Column',
+                    max: 3,
                     newItem: { title: '', body: '' },
                     fields: [
                         { type: 'text', key: 'title', label: 'Title' },
@@ -134,7 +136,17 @@ function buildTabs(amenityIcons: string[]): { key: string; title: string; fields
                     ],
                 },
                 { type: 'text', key: 'project.cta_label', label: 'Button label' },
-                { type: 'image', key: 'project.image', shared: true, label: 'Project image', size: { w: 1040, h: 1280, note: 'portrait 13:16' } },
+                {
+                    type: 'image',
+                    key: 'project.image',
+                    shared: true,
+                    label: 'Project image (full width)',
+                    size: {
+                        w: 2560,
+                        h: 1100,
+                        note: 'wide landscape; shown edge to edge, cropped to 21:9 on desktop and 4:3 on phones, so keep the subject centred',
+                    },
+                },
             ],
         },
         {

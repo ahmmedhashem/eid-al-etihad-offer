@@ -47,12 +47,12 @@ class LandingContent
         $locale = self::locale($locale);
 
         return Cache::rememberForever(self::cacheKey($locale), function () use ($locale) {
-            $ar = self::withValidSections(self::merge(self::defaults('ar'), self::stored('ar')));
+            $ar = self::fitColumns(self::withValidSections(self::merge(self::defaults('ar'), self::stored('ar'))), self::defaults('ar'));
             if ($locale === 'ar') {
                 return $ar;
             }
 
-            return self::applyShared(self::merge(self::defaults($locale), self::stored($locale)), $ar);
+            return self::applyShared(self::fitColumns(self::merge(self::defaults($locale), self::stored($locale)), self::defaults($locale)), $ar);
         });
     }
 
@@ -141,6 +141,21 @@ class LandingContent
     }
 
     /** Keeps known sections only, appends any missing ones, and forces ALWAYS_ON sections visible. */
+    /** "About the project" shows exactly three columns: keep the first three, fill any gap from the defaults. */
+    public const PROJECT_COLUMNS = 3;
+
+    private static function fitColumns(array $content, array $defaults): array
+    {
+        $features = array_values(array_filter($content['project']['features'] ?? [], 'is_array'));
+        $content['project']['features'] = array_slice(
+            [...$features, ...array_slice($defaults['project']['features'], count($features))],
+            0,
+            self::PROJECT_COLUMNS,
+        );
+
+        return $content;
+    }
+
     private static function withValidSections(array $content): array
     {
         $seen = [];
@@ -291,8 +306,6 @@ class LandingContent
                     ['title' => 'خيارات تطوير متعددة', 'body' => 'سكني، سكني تجاري أو تاون هاوس، بحسب خطتك.'],
                     ['title' => 'تصريح بناء G+2', 'body' => 'أرضي + طابقين.'],
                     ['title' => 'شبكة طرق داخلية منظمة', 'body' => 'حركة سهلة داخل المشروع.'],
-                    ['title' => 'مخطط سكني متكامل', 'body' => 'مجتمع مخطط بعناية.'],
-                    ['title' => 'مرافق وخدمات موزعة', 'body' => 'كل ما تحتاجه قريب منك.'],
                 ],
                 'cta_label' => 'احصل على المخطط العام للمشروع',
                 'image' => null,

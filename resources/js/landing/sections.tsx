@@ -52,8 +52,7 @@ const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
 function BrandLogo({ content, light }: P & { light?: boolean }) {
     const b = content.brand;
-    if (light && b.logo_footer)
-        return <img src={b.logo_footer} alt={b.name} className="h-12 w-auto max-w-full self-start object-contain sm:h-14" />;
+    if (light && b.logo_footer) return <img src={b.logo_footer} alt={b.name} className="h-12 w-auto max-w-full self-start object-contain sm:h-14" />;
     if (b.logo)
         return light ? (
             // Dark-text logo on the dark footer: sit it on a light plate so it stays readable.
@@ -331,34 +330,41 @@ function ImageOrPlaceholder({ src, alt, className, sizes }: { src: string | null
 export function Project({ content }: P) {
     const p = content.project;
     return (
-        <Section id="project" className="bg-white">
-            <div className="grid items-center gap-12 lg:grid-cols-[1fr_520px]">
-                <div className="flex flex-col items-start gap-7">
-                    <SectionHeading eyebrow={p.eyebrow} title={p.title} />
-                    <p className="text-soft text-lg leading-[1.75]">{p.body}</p>
-                    <ul className="flex flex-col gap-5">
-                        {p.features.map((f, i) => (
-                            <li key={i} className="flex gap-3.5">
-                                <CheckBadge />
-                                <div>
-                                    <p className="text-ink text-lg font-bold">{f.title}</p>
-                                    <p className="text-soft text-base">{f.body}</p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                    <CtaButton variant="dark" onClick={goToForm}>
-                        {p.cta_label}
-                    </CtaButton>
-                </div>
-                <ImageOrPlaceholder
-                    src={p.image}
-                    alt={p.title}
-                    sizes="(min-width: 1024px) 520px, 100vw"
-                    className="aspect-[13/16] w-full rounded-[20px]"
-                />
-            </div>
-        </Section>
+        <section id="project" className="scroll-mt-20 bg-white py-16 md:py-24">
+            <Container className="flex flex-col items-center gap-5 text-center">
+                <SectionHeading eyebrow={p.eyebrow} title={p.title} center />
+                <p className="text-soft max-w-[820px] text-lg leading-[1.75]">{p.body}</p>
+            </Container>
+
+            {/* Full-width photo, edge to edge */}
+            <ImageOrPlaceholder
+                src={p.image}
+                alt={p.title}
+                sizes="100vw"
+                className="mt-10 aspect-[4/3] w-full sm:aspect-[16/9] md:mt-14 lg:aspect-[21/9]"
+            />
+
+            {/* Three columns; on larger screens they rise slightly over the bottom of the photo */}
+            <Container className="relative flex flex-col items-center gap-10 md:-mt-20">
+                <ul className="grid w-full gap-5 md:grid-cols-3 md:gap-6">
+                    {p.features.slice(0, 3).map((f, i) => (
+                        <li
+                            key={i}
+                            className="border-line border-t-gold flex flex-col gap-3 rounded-[18px] border border-t-4 bg-white p-7 shadow-[0_18px_40px_rgba(31,35,40,0.10)] max-md:first:mt-8 sm:p-8"
+                        >
+                            <span className="text-gold text-sm font-bold tabular-nums" aria-hidden>
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <h3 className="text-ink text-xl leading-snug font-bold">{f.title}</h3>
+                            <p className="text-soft text-base leading-relaxed">{f.body}</p>
+                        </li>
+                    ))}
+                </ul>
+                <CtaButton variant="dark" onClick={goToForm}>
+                    {p.cta_label}
+                </CtaButton>
+            </Container>
+        </section>
     );
 }
 

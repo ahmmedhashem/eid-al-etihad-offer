@@ -35,6 +35,7 @@ class UpdateContentRequest extends FormRequest
             'content.hero.image' => $image,
             'content.hero.image_mobile' => $image,
             'content.project.image' => $image,
+            'content.project.features' => ['array', 'max:'.\App\Support\LandingContent::PROJECT_COLUMNS],
             'content.plots.image' => $image,
             'content.gallery.images' => ['array', 'max:24'],
             'content.gallery.images.*.url' => ['required', ...array_slice($image, 1)],

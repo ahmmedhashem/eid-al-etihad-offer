@@ -64,8 +64,6 @@ class EnglishContent
                     ['title' => 'Multiple development options', 'body' => 'Residential, residential-commercial or townhouse — your choice.'],
                     ['title' => 'G+2 building permit', 'body' => 'Ground + two floors.'],
                     ['title' => 'Organised internal roads', 'body' => 'Easy movement within the project.'],
-                    ['title' => 'Complete residential plan', 'body' => 'A carefully planned community.'],
-                    ['title' => 'Facilities across the project', 'body' => 'Everything you need, close by.'],
                 ],
                 'cta_label' => 'Get the project master plan',
                 'image' => null,
