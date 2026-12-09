@@ -34,13 +34,13 @@ class LandingContent
         'campaign.offer_ends_at', 'campaign.show_countdown',
         'seo.og_image',
         'project.image', 'plots.image', 'gallery.images',
-        'location.map_embed_url', 'location.map_link',
+        'location.map_embed_url', 'location.points.*.map_link', 'location.points.*.lat', 'location.points.*.lng',
         'experience.projects.*.image', 'amenities.items.*.icon', 'payment.plans.*.highlight',
         'sections',
     ];
 
     /** Fields that are legitimately null when empty; every other empty value is stored as "". */
-    private const NULLABLE_KEYS = ['logo', 'logo_footer', 'og_image', 'image', 'image_mobile', 'url', 'offer_ends_at'];
+    private const NULLABLE_KEYS = ['logo', 'logo_footer', 'og_image', 'image', 'image_mobile', 'url', 'offer_ends_at', 'lat', 'lng'];
 
     public static function get(string $locale = 'ar'): array
     {
@@ -143,6 +143,9 @@ class LandingContent
     /** Keeps known sections only, appends any missing ones, and forces ALWAYS_ON sections visible. */
     /** "About the project" shows exactly three columns: keep the first three, fill any gap from the defaults. */
     public const PROJECT_COLUMNS = 3;
+
+    /** Markers on the location map (each with its own card). */
+    public const MAX_MAP_POINTS = 4;
 
     private static function fitColumns(array $content, array $defaults): array
     {
@@ -366,15 +369,13 @@ class LandingContent
                 'eyebrow' => 'الموقع',
                 'title' => 'موقع استراتيجي على طريق مليحة',
                 'body' => 'يقع المشروع مباشرة على طريق مليحة في إمارة الشارقة، مع سهولة الوصول إلى شارع الإمارات، ما يوفر ربطًا ممتازًا بشبكة الطرق الرئيسية والمناطق المحيطة.',
-                'drive_times' => [
-                    ['place' => 'شارع الإمارات', 'minutes' => '[..]'],
-                    ['place' => 'مطار الشارقة الدولي', 'minutes' => '[..]'],
-                    ['place' => 'مدينة الشارقة', 'minutes' => '[..]'],
-                    ['place' => 'عجمان', 'minutes' => '[..]'],
+                'points' => [
+                    ['type' => 'صناعي', 'title' => '[اسم الموقع الصناعي]', 'body' => '[وصف قصير: المساحات، الاستخدام والمميزات]', 'map_link' => '', 'lat' => null, 'lng' => null],
+                    ['type' => 'سكني', 'title' => '[اسم الموقع السكني]', 'body' => '[وصف قصير: المساحات، الاستخدام والمميزات]', 'map_link' => '', 'lat' => null, 'lng' => null],
+                    ['type' => 'تجاري', 'title' => '[اسم الموقع التجاري]', 'body' => '[وصف قصير: المساحات، الاستخدام والمميزات]', 'map_link' => '', 'lat' => null, 'lng' => null],
                 ],
                 'map_embed_url' => '',
-                'map_link' => '',
-                'cta_label' => 'افتح الموقع في خرائط Google',
+                'cta_label' => 'الاتجاهات في خرائط Google',
             ],
             'experience' => [
                 'eyebrow' => 'من نحن',

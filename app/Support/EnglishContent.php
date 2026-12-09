@@ -124,15 +124,13 @@ class EnglishContent
                 'eyebrow' => 'Location',
                 'title' => 'A strategic location on Maliha Road',
                 'body' => 'The project sits directly on Maliha Road in Sharjah, with easy access to Emirates Road — excellent links to the main road network and surrounding areas.',
-                'drive_times' => [
-                    ['place' => 'Emirates Road', 'minutes' => '[..]'],
-                    ['place' => 'Sharjah International Airport', 'minutes' => '[..]'],
-                    ['place' => 'Sharjah City', 'minutes' => '[..]'],
-                    ['place' => 'Ajman', 'minutes' => '[..]'],
+                'points' => [
+                    ['type' => 'Industrial', 'title' => '[Industrial site name]', 'body' => '[Short description: sizes, use and highlights]', 'map_link' => '', 'lat' => null, 'lng' => null],
+                    ['type' => 'Residential', 'title' => '[Residential site name]', 'body' => '[Short description: sizes, use and highlights]', 'map_link' => '', 'lat' => null, 'lng' => null],
+                    ['type' => 'Commercial', 'title' => '[Commercial site name]', 'body' => '[Short description: sizes, use and highlights]', 'map_link' => '', 'lat' => null, 'lng' => null],
                 ],
                 'map_embed_url' => '',
-                'map_link' => '',
-                'cta_label' => 'Open in Google Maps',
+                'cta_label' => 'Directions in Google Maps',
             ],
             'experience' => [
                 'eyebrow' => 'About us',

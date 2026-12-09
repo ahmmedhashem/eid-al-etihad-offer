@@ -6,10 +6,12 @@ use App\Models\Lead;
 use App\Models\Setting;
 use App\Models\User;
 use App\Support\LandingContent;
+use App\Support\MapLink;
 use App\Support\TrackingSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -388,5 +390,53 @@ class LandingPageTest extends TestCase
 
         $csv = $this->get('/dashboard/leads/export')->assertOk()->streamedContent();
         $this->assertStringContainsString("'=HYPERLINK", $csv); // formula injection neutralised
+    }
+
+    public function test_map_link_coordinates_are_read_from_every_common_link_shape(): void
+    {
+        $this->assertSame(['lat' => 25.2861, 'lng' => 55.7493], MapLink::parse('25.2861, 55.7493'));
+        $this->assertSame(['lat' => 25.31, 'lng' => 55.62], MapLink::parse('https://www.google.com/maps/place/X/@25.30,55.60,15z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d25.31!4d55.62'));
+        $this->assertSame(['lat' => 25.1, 'lng' => 55.2], MapLink::parse('https://maps.google.com/?q=25.1,55.2'));
+        $this->assertSame(['lat' => 24.9, 'lng' => 55.8], MapLink::parse('https://www.google.com/maps/search/24.9,+55.8?entry=tts'));
+        $this->assertNull(MapLink::parse('Sharjah'));
+    }
+
+    public function test_short_share_links_are_followed_only_within_google(): void
+    {
+        Http::fake([
+            'maps.app.goo.gl/*' => Http::response('', 302, ['Location' => 'https://www.google.com/maps/place/A/@25.0,55.0,14z/data=!4m2!3m1!8m2!3d25.4!4d55.5']),
+            'evil.example/*' => Http::response('', 302, ['Location' => 'https://www.google.com/maps/@1.0,1.0,14z']),
+        ]);
+
+        $this->assertSame(['lat' => 25.4, 'lng' => 55.5], MapLink::coordinates('https://maps.app.goo.gl/AbC123'));
+        $this->assertNull(MapLink::coordinates('https://evil.example/redirect'));
+        Http::assertSentCount(1);
+    }
+
+    public function test_admin_map_points_get_coordinates_and_bad_links_are_refused(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $content = LandingContent::get('ar');
+        $content['location']['points'][0]['map_link'] = '25.2861, 55.7493';
+        $content['location']['points'][1]['map_link'] = 'not a place';
+
+        $this->put('/dashboard/content', ['locale' => 'ar', 'version' => LandingContent::version(), 'content' => $content])
+            ->assertSessionHasErrors('content.location.points.1.map_link');
+
+        $content['location']['points'][1]['map_link'] = '';
+        $content['location']['points'][0]['lat'] = 99; // client-sent coordinates are ignored
+        $this->put('/dashboard/content', ['locale' => 'ar', 'version' => LandingContent::version(), 'content' => $content])->assertSessionHasNoErrors();
+
+        $en = LandingContent::get('en')['location']['points'];
+        $this->assertSame([25.2861, 55.7493], [$en[0]['lat'], $en[0]['lng']]); // shared with English
+        $this->assertNull(LandingContent::get('ar')['location']['points'][1]['lat']);
+    }
+
+    public function test_landing_page_receives_the_maps_key_only_when_set(): void
+    {
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mapsKey', ''));
+
+        TrackingSettings::save(['google_maps_api_key' => 'AIza'.str_repeat('x', 35)]);
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('mapsKey', 'AIza'.str_repeat('x', 35)));
     }
 }

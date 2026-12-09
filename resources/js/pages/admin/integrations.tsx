@@ -8,7 +8,14 @@ import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { AlertTriangle, CheckCircle2, LoaderCircle, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
-type Tracking = { gtm_id: string; meta_pixel_id: string; tiktok_pixel_id: string; snap_pixel_id: string; lead_alert_email: string };
+type Tracking = {
+    gtm_id: string;
+    meta_pixel_id: string;
+    tiktok_pixel_id: string;
+    snap_pixel_id: string;
+    lead_alert_email: string;
+    google_maps_api_key: string;
+};
 
 interface Props {
     zapier: { webhook_url: string; enabled: boolean };
@@ -147,6 +154,12 @@ const TRACKING_FIELDS: { key: keyof Tracking; label: string; placeholder: string
     { key: 'meta_pixel_id', label: 'Meta (Facebook/Instagram) Pixel ID', placeholder: '123456789012345', help: 'Fires PageView and Lead.' },
     { key: 'tiktok_pixel_id', label: 'TikTok Pixel ID', placeholder: 'C1A2B3C4D5E6F7G8H9', help: 'Fires page and SubmitForm.' },
     { key: 'snap_pixel_id', label: 'Snapchat Pixel ID', placeholder: '1a2b3c4d-1a2b-1a2b-1a2b-1a2b3c4d5e6f', help: 'Fires PAGE_VIEW and SIGN_UP.' },
+    {
+        key: 'google_maps_api_key',
+        label: 'Google Maps API key',
+        placeholder: 'AIza…',
+        help: 'Shows the location map with your markers. In Google Cloud enable "Maps JavaScript API" and restrict the key to this website. Without a key, the page shows the embedded map instead.',
+    },
 ];
 
 /** Ad pixels + new-lead email. Saved on their own, so editing page content can never wipe them. */
@@ -162,7 +175,7 @@ function TrackingCard({ tracking }: { tracking: Tracking }) {
         <form onSubmit={submit}>
             <Card>
                 <CardHeader>
-                    <CardTitle>Tracking pixels & lead alerts</CardTitle>
+                    <CardTitle>Tracking pixels, lead alerts & map</CardTitle>
                     <CardDescription>
                         Used by both the Arabic and English pages. You can paste just the ID or the whole installation code — only the ID is kept.
                     </CardDescription>

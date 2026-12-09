@@ -31,6 +31,8 @@ class LandingController extends Controller
             'content' => $content,
             'locale' => $locale,
             'alternates' => $alternates,
+            // Browser key for the location map (restrict it to this domain in Google Cloud). Empty = embed fallback.
+            'mapsKey' => TrackingSettings::get()['google_maps_api_key'],
         ])
             // SEO + ad-pixel tags are rendered server-side in app.blade.php so crawlers and link previews see them.
             ->withViewData([

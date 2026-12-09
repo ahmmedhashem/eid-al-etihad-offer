@@ -6,7 +6,7 @@ use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Ad-pixel IDs and the lead-alert email, edited on Dashboard → Integrations.
+ * Ad-pixel IDs, the lead-alert email and the Google Maps key, edited on Dashboard → Integrations.
  *
  * Kept in their own setting (not in the per-language page content) so that saving page text — possibly
  * from an older browser tab — can never wipe them. Values previously saved inside the page content are
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
  */
 class TrackingSettings
 {
-    public const FIELDS = ['gtm_id', 'meta_pixel_id', 'tiktok_pixel_id', 'snap_pixel_id', 'lead_alert_email'];
+    public const FIELDS = ['gtm_id', 'meta_pixel_id', 'tiktok_pixel_id', 'snap_pixel_id', 'lead_alert_email', 'google_maps_api_key'];
 
     private const KEY = 'tracking';
 
@@ -60,6 +60,7 @@ class TrackingSettings
             ? $extract($input['tiktok_pixel_id'], "/ttq\\.load\\(\\s*['\"]([A-Za-z0-9]+)['\"]/")
             : $extract($input['tiktok_pixel_id'] ?? null, '/^[A-Z0-9]+$/', upper: true);
         $input['snap_pixel_id'] = $extract($input['snap_pixel_id'] ?? null, '/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i');
+        $input['google_maps_api_key'] = $extract($input['google_maps_api_key'] ?? null, '/AIza[0-9A-Za-z_\-]{35}/');
         $input['lead_alert_email'] = is_string($input['lead_alert_email'] ?? null) ? trim($input['lead_alert_email']) : ($input['lead_alert_email'] ?? null);
 
         return $input;
@@ -74,6 +75,7 @@ class TrackingSettings
             'tiktok_pixel_id' => ['nullable', 'regex:/^[A-Z0-9]{10,30}$/'],
             'snap_pixel_id' => ['nullable', 'regex:/^[a-f0-9\-]{20,40}$/i'],
             'lead_alert_email' => ['nullable', 'email', 'max:190'],
+            'google_maps_api_key' => ['nullable', 'regex:/^AIza[0-9A-Za-z_\-]{35}$/'],
         ];
     }
 
@@ -83,6 +85,7 @@ class TrackingSettings
             'gtm_id.regex' => 'Couldn’t find a Google Tag Manager ID here. Paste the ID shown at the top of GTM, e.g. GTM-ABC1234.',
             'meta_pixel_id.regex' => 'Couldn’t find a Meta Pixel ID here (digits only, e.g. 123456789012345).',
             'tiktok_pixel_id.regex' => 'Couldn’t find a TikTok Pixel ID here (letters and digits, e.g. C1A2B3C4D5E6F7G8H9).',
+            'google_maps_api_key.regex' => 'Couldn’t find a Google Maps API key here. It starts with AIza and is 39 characters long.',
             'snap_pixel_id.regex' => 'Couldn’t find a Snapchat Pixel ID here (e.g. 1a2b3c4d-1a2b-1a2b-1a2b-1a2b3c4d5e6f).',
         ];
     }

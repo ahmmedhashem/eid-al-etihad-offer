@@ -1,3 +1,5 @@
+export type MapPoint = { type: string; title: string; body: string; map_link: string; lat: number | null; lng: number | null };
+
 export type SectionKey =
     | 'trust'
     | 'offers'
@@ -14,7 +16,16 @@ export type SectionKey =
 export type AmenityIcon = 'store' | 'bag' | 'clinic' | 'mosque' | 'tree' | 'school' | 'gym' | 'parking' | 'road' | 'shield';
 
 export interface LandingContent {
-    brand: { name: string; name_en: string; logo: string | null; logo_footer?: string | null; phone: string; email: string; address: string; license_no: string };
+    brand: {
+        name: string;
+        name_en: string;
+        logo: string | null;
+        logo_footer?: string | null;
+        phone: string;
+        email: string;
+        address: string;
+        license_no: string;
+    };
     seo: { title: string; description: string; og_image: string | null };
     campaign: { badge: string; offer_ends_at: string | null; show_countdown: boolean };
     hero: {
@@ -58,9 +69,8 @@ export interface LandingContent {
         eyebrow: string;
         title: string;
         body: string;
-        drive_times: { place: string; minutes: string }[];
+        points: MapPoint[];
         map_embed_url: string;
-        map_link: string;
         cta_label: string;
     };
     experience: {
