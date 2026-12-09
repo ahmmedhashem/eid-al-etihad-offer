@@ -139,8 +139,8 @@ function buildTabs(amenityIcons: string[]): { key: string; title: string; fields
                 {
                     type: 'image',
                     key: 'project.image',
-                    shared: true,
-                    label: 'Project image (full width)',
+                    label: 'Project image – full width (this language)',
+                    help: 'Upload the Arabic photo while editing العربية and the English one while editing English. If the English one is empty, the Arabic photo is used.',
                     size: {
                         w: 2560,
                         h: 1100,

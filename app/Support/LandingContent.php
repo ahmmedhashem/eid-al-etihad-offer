@@ -33,7 +33,7 @@ class LandingContent
         'brand.logo', 'brand.logo_footer', 'brand.phone', 'brand.email', 'brand.license_no',
         'campaign.offer_ends_at', 'campaign.show_countdown',
         'seo.og_image',
-        'project.image', 'plots.image', 'gallery.images',
+        'plots.image', 'gallery.images',
         'location.image', 'location.points.*.map_link', 'location.points.*.lat', 'location.points.*.lng',
         'experience.projects.*.image', 'amenities.items.*.icon', 'payment.plans.*.highlight',
         'sections',
@@ -88,7 +88,14 @@ class LandingContent
     /** Content for the public page. Tracking IDs and lead alerts live in TrackingSettings. */
     public static function forPublic(string $locale = 'ar'): array
     {
-        return self::get($locale);
+        $content = self::get($locale);
+
+        // The About photo is set per language; until the English one is uploaded, English shows the Arabic photo.
+        if (empty($content['project']['image']) && self::locale($locale) !== 'ar') {
+            $content['project']['image'] = self::get('ar')['project']['image'] ?? null;
+        }
+
+        return $content;
     }
 
     /**

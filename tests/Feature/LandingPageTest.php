@@ -444,4 +444,23 @@ class LandingPageTest extends TestCase
         $this->assertSame('GTM-ABC1234', TrackingSettings::get()['gtm_id']);
         $this->assertSame('', TrackingSettings::get()['lead_alert_email']);
     }
+
+    public function test_about_photo_is_set_per_language_and_english_falls_back_to_arabic(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $ar = LandingContent::get('ar');
+        $ar['project']['image'] = '/storage/uploads/ar-photo-2560w.webp';
+        $this->put('/dashboard/content', ['locale' => 'ar', 'version' => LandingContent::version(), 'content' => $ar])->assertSessionHasNoErrors();
+
+        // No English photo yet: the English page shows the Arabic one, the English editor shows it as empty.
+        $this->assertNull(LandingContent::get('en')['project']['image']);
+        $this->get('/en')->assertInertia(fn (Assert $page) => $page->where('content.project.image', '/storage/uploads/ar-photo-2560w.webp'));
+
+        $en = LandingContent::get('en');
+        $en['project']['image'] = '/storage/uploads/en-photo-2560w.webp';
+        $this->put('/dashboard/content', ['locale' => 'en', 'version' => LandingContent::version(), 'content' => $en])->assertSessionHasNoErrors();
+
+        $this->get('/en')->assertInertia(fn (Assert $page) => $page->where('content.project.image', '/storage/uploads/en-photo-2560w.webp'));
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('content.project.image', '/storage/uploads/ar-photo-2560w.webp'));
+    }
 }
