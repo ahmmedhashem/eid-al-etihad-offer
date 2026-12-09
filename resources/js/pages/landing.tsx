@@ -8,6 +8,7 @@ interface Props {
     content: LandingContent;
     locale: Locale;
     alternates: Record<Locale, string>;
+    leadsUrl?: string;
 }
 
 export default function Landing({ content, locale, alternates }: Props) {

@@ -25,7 +25,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#7d6229">
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
+        <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon" sizes="32x32">
 
         @if ($isLanding && $seo)
             @unless ($__inertiaSsrResponse)

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Setting;
+use App\Support\LandingUrl;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -21,7 +22,7 @@ class SeoController extends Controller
     {
         $updated = Setting::whereIn('key', ['landing', 'landing_en'])->max('updated_at');
         $lastmod = $updated ? date('Y-m-d', strtotime($updated)) : now()->toDateString();
-        $urls = ['ar' => url('/'), 'en' => url('/en')];
+        $urls = LandingUrl::alternates();
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'."\n";

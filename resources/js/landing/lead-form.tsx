@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { CheckCircle2, ChevronDown, LoaderCircle } from 'lucide-react';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { useLandingI18n } from './i18n';
@@ -106,6 +106,8 @@ export function LeadForm({
 }) {
     const f = content.form;
     const { locale, ui } = useLandingI18n();
+    // '/leads', or '/final-year-offers/leads' when the page is served at alrasikhoon.ae/final-year-offers.
+    const leadsUrl = usePage<{ leadsUrl?: string }>().props.leadsUrl ?? '/leads';
     const uid = useId();
     const [done, setDone] = useState(false);
     const { data, setData, post, processing, errors, transform, reset } = useForm({
@@ -127,7 +129,7 @@ export function LeadForm({
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        post('/leads', {
+        post(leadsUrl, {
             preserveScroll: true,
             onSuccess: (page) => {
                 const flash = (page.props as { flash?: { lead_submitted?: boolean } }).flash;

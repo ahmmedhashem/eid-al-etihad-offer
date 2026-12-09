@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\LandingContent;
+use App\Support\LandingUrl;
 use App\Support\TrackingSettings;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -26,12 +27,16 @@ class LandingController extends Controller
         $content['hero']['image_size'] = $this->imageSize($content['hero']['image']);
         $content['hero']['image_mobile_size'] = $this->imageSize($content['hero']['image_mobile']);
         $content['location']['image_size'] = $this->imageSize($content['location']['image']);
-        $alternates = ['ar' => url('/'), 'en' => url('/en')];
+        if (LandingUrl::proxied()) {
+            $content = LandingUrl::absolutizeUploads($content);
+        }
+        $alternates = LandingUrl::alternates();
 
         return Inertia::render('landing', [
             'content' => $content,
             'locale' => $locale,
             'alternates' => $alternates,
+            'leadsUrl' => LandingUrl::path('/leads'),
         ])
             // SEO + ad-pixel tags are rendered server-side in app.blade.php so crawlers and link previews see them.
             ->withViewData([
@@ -52,7 +57,7 @@ class LandingController extends Controller
     /** [width, height] of an uploaded image, or null. */
     private function imageSize(?string $url): ?array
     {
-        if (! $url || ! str_starts_with($url, '/storage/uploads/')) {
+        if (! $url || ! str_starts_with($url, '/storage/uploads/') || str_contains($url, '..')) {
             return null;
         }
         $size = @getimagesize(public_path($url));

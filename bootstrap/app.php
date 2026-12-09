@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\ServeLandingFromPublicUrl;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // The public lead form has its own spam protection (honeypot + rate limit) and no login behind it.
         // Without this, a visitor whose page sat open longer than the session lifetime would lose their lead to a 419.
         $middleware->validateCsrfTokens(except: ['leads']);
+
+        // Before everything else, so the proxy's visitor IP is in place for rate limits.
+        $middleware->prepend(ServeLandingFromPublicUrl::class);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,
