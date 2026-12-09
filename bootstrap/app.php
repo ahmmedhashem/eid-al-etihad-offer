@@ -5,6 +5,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
+use Illuminate\Http\Request;
+use Illuminate\Session\TokenMismatchException;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -13,11 +16,23 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // The public lead form has its own spam protection (honeypot + rate limit) and no login behind it.
+        // Without this, a visitor whose page sat open longer than the session lifetime would lose their lead to a 419.
+        $middleware->validateCsrfTokens(except: ['leads']);
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // A form left open past the session lifetime (or restored by the browser) carries an old security token.
+        // Instead of a dead-end "419 Page Expired" screen, go back to the form with a fresh token and a short note.
+        $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
+            if ($response->getStatusCode() === 419 && ($e instanceof TokenMismatchException || $e->getPrevious() instanceof TokenMismatchException)) {
+                return back()->with('status', 'Your session expired. Please sign in again.');
+            }
+
+            return $response;
+        });
     })->create();
